@@ -5,113 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>All MODI Projects in One Place | MODI Diagnostic Lab</title>
   <meta name="description" content="Projekty Modyfikatora89: narzędzia serwisowe, mapy płyt konsol, dokumentacja kontrolerów, modyfikacje i badania.">
-  <meta name="theme-color" content="#090d0b">
+  <meta name="theme-color" content="#f0f4ef">
   <link rel="canonical" href="https://modyfikatorcasper.github.io/">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #090d0b;
-      --card: #101711;
-      --line: #2b3b2c;
-      --green: #bdff47;
-      --text: #edf3e8;
-      --muted: #a7b5a6;
-      --scroll-offset: 82px;
-    }
-    * { box-sizing: border-box }
-    html { scroll-padding-top: var(--scroll-offset) }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif }
-    a { color: inherit; text-decoration: none }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px }
-    .wrap { width: min(1152px, 100% - 48px); margin-inline: auto }
-    .site-header { position: sticky; z-index: 2; top: 0; background: #090d0bf5; border-bottom: 1px solid var(--line) }
-    .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 13px }
-    .brand { flex: none; border-left: 3px solid var(--green); padding-left: 10px; line-height: 1 }
-    .brand strong { display: block; font-size: 24px; letter-spacing: .02em }
-    .brand small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .12em }
-    nav { display: flex; flex-wrap: wrap; gap: clamp(10px, 2.2vw, 27px) }
-    nav a { color: var(--muted); padding-block: 6px; font-size: 14px; font-weight: 650; white-space: nowrap }
-    nav a:hover, .footer a:hover { color: var(--green) }
-    .languages { display: flex; gap: 4px }
-    .languages button { padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); background: transparent; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer }
-    .languages button[aria-pressed="true"] { color: #14210b; border-color: var(--green); background: var(--green) }
-    .hero {
-      padding: clamp(48px, 8vw, 100px) 0 clamp(42px, 6vw, 76px);
-      background: radial-gradient(ellipse at 74% 14%, #233a1a 0%, transparent 62%), var(--bg);
-      border-bottom: 1px solid var(--line);
-    }
-    .hero h1 { margin: 0; font-size: clamp(40px, 6.8vw, 79px); font-weight: 790; line-height: 1.02; letter-spacing: -.06em }
-    .hero h1 span { display: block; color: var(--green) }
-    .hero p { max-width: 650px; margin: 22px 0 0; color: var(--muted); font-size: clamp(16px, 2.2vw, 20px) }
-    section { padding-block: 36px }
-    section + section { border-top: 1px solid var(--line) }
-    h2 { margin: 0 0 18px; font-size: clamp(24px, 4vw, 32px); line-height: 1.2; letter-spacing: -.025em }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
-    .card {
-      display: grid;
-      grid-template-columns: 88px minmax(0, 1fr);
-      align-items: start;
-      gap: 16px;
-      min-width: 0;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--card);
-    }
-    .card:focus-within, .card:hover { border-color: #547149 }
-    .thumb { display: grid; place-items: center; width: 100%; aspect-ratio: 1; overflow: hidden; border: 1px solid #344a34; border-radius: 9px; background: radial-gradient(circle at 35% 20%, #223b1d, #101810 80%) }
-    .thumb img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 8px }
-    .thumb .pcb { padding: 4px }
-    .thumb .sflash { width: 100%; height: 100%; padding: 0; object-fit: cover; object-position: center top }
-    .thumb .mark { border: 1px solid #78a959; padding: 4px 6px; border-radius: 3px; color: var(--green); font: 750 12px/1.15 ui-monospace, monospace; letter-spacing: .035em; text-align: center; box-shadow: 0 0 0 4px #54714944 }
-    .thumb .screen { width: 49%; aspect-ratio: 1.8; border: 1px solid #a5df72; border-radius: 2px; background: #193325; box-shadow: -5px 0 #62a888, 5px 0 #a87b64 }
-    .thumb .barcode { width: 57%; padding: 3px; border: 1px solid #78a959; border-radius: 3px; color: var(--green); font: 750 10px/1.2 ui-monospace, monospace; text-align: center }
-    .barcode::before { display: block; height: 14px; margin-bottom: 2px; background: repeating-linear-gradient(90deg, #bdff47 0 1px, transparent 1px 3px, #bdff47 3px 5px, transparent 5px 8px); content: "" }
-    .card-body { display: flex; flex-direction: column; min-height: 100%; min-width: 0 }
-    h3 { margin: 0; font-size: 18px; line-height: 1.26; letter-spacing: -.012em }
-    .card p { margin: 8px 0 14px; color: var(--muted); font-size: 14px; line-height: 1.48 }
-    .actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 6px 11px; border: 1px solid #3b5038; border-radius: 6px; color: var(--text); font-size: 12px; font-weight: 750 }
-    .button:hover { background: #263a22; border-color: var(--green) }
-    .primary { color: #12200b; background: var(--green); border-color: var(--green) }
-    .primary:hover { background: #d3ff91 }
-    .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-block: 22px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line) }
-    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
-    @media (max-width: 780px) {
-      :root { --scroll-offset: 112px }
-      .wrap { width: calc(100% - 32px) }
-      .bar { flex-wrap: wrap; row-gap: 5px; padding-block: 10px }
-      nav { order: 1; width: 100%; column-gap: 12px; row-gap: 0 }
-      nav a { font-size: 13px }
-      .card { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; padding: 14px }
-    }
-    @media (max-width: 650px) { .grid { grid-template-columns: 1fr } }
-    @media (max-width: 370px) {
-      :root { --scroll-offset: 138px }
-      .card { grid-template-columns: 56px minmax(0, 1fr) }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/portal/modi-light.css">
 </head>
-<body>
+<body class="portal">
   <header class="site-header">
     <div class="bar wrap">
-      <a class="brand" href="#top"><strong>MODI</strong><small>DIAGNOSTIC LAB</small></a>
-      <nav aria-label="Działy projektów" data-label-pl="Działy projektów" data-label-en="Project categories">
-        <a href="#tools" data-pl="Narzędzia" data-en="Tools">Narzędzia</a>
-        <a href="#maps" data-pl="Mapy" data-en="Maps">Mapy</a>
-        <a href="#controllers" data-pl="Kontrolery" data-en="Controllers">Kontrolery</a>
-        <a href="#modifications" data-pl="Modyfikacje" data-en="Modifications">Modyfikacje</a>
-        <a href="#research" data-pl="Badania" data-en="Research">Badania</a>
-      </nav>
+      <a class="modilab-brand" href="#top"><img src="assets/portal/modi-lab-light.png" alt="MODI LAB" width="410" height="77"><small>DIAGNOSTIC LAB · PROJECT PORTAL</small></a>
+      <div class="header-meta"><span data-pl="Portal projektów" data-en="Project portal">Portal projektów</span><strong>MODI / LAB</strong></div>
       <div class="languages" role="group" aria-label="Język" data-label-pl="Język" data-label-en="Language">
         <button type="button" data-lang="pl" lang="pl" aria-pressed="true">PL</button>
         <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
-  <main id="top">
+  <div class="portal-layout wrap" id="top">
+    <aside class="sidebar">
+      <div class="nav-label" data-pl="Menu projektów" data-en="Project menu">Menu projektów</div>
+      <nav aria-label="Działy projektów" data-label-pl="Działy projektów" data-label-en="Project categories">
+        <a data-number="01" href="#tools" data-pl="Narzędzia" data-en="Tools">Narzędzia</a>
+        <a data-number="02" href="#maps" data-pl="Mapy" data-en="Maps">Mapy</a>
+        <a data-number="03" href="#controllers" data-pl="Kontrolery" data-en="Controllers">Kontrolery</a>
+        <a data-number="04" href="#modifications" data-pl="Modyfikacje" data-en="Modifications">Modyfikacje</a>
+        <a data-number="05" href="#research" data-pl="Badania" data-en="Research">Badania</a>
+      </nav>
+      <div class="sidebar-note" data-pl="Dla społeczności / serwis / badania" data-en="Community / service / research">Dla społeczności / serwis / badania</div>
+    </aside>
+    <main>
     <div class="hero">
       <div class="wrap">
+        <div class="eyebrow" data-pl="PUBLICZNE PROJEKTY" data-en="PUBLIC PROJECTS">PUBLICZNE PROJEKTY</div>
         <h1 lang="en">All MODI Projects <span>in One Place.</span></h1>
         <p data-pl="Tu znajdziesz wszystkie moje publiczne projekty. Dla społeczności, hobbystów, serwisantów i hejterów 😈" data-en="All my public projects are here. For the community, hobbyists, repair techs, and haters 😈">Tu znajdziesz wszystkie moje publiczne projekty. Dla społeczności, hobbystów, serwisantów i hejterów 😈</p>
       </div>
@@ -120,6 +44,19 @@
       <div class="wrap">
         <h2 id="tools-title" data-pl="Narzędzia serwisowe" data-en="Service Tools">Narzędzia serwisowe</h2>
         <div class="grid">
+          <article class="card featured">
+            <div class="thumb" aria-hidden="true"><img class="qa-icon" src="assets/portal/qa-icon.png" alt="" width="88" height="88"></div>
+            <div class="card-body">
+              <span class="card-label" data-pl="DARMOWA PUBLICZNA BETA · 1.0.0-beta.1" data-en="FREE PUBLIC BETA · 1.0.0-beta.1">DARMOWA PUBLICZNA BETA · 1.0.0-beta.1</span>
+              <h3>ModiLab QA PS3</h3>
+              <p data-pl="Diagnostyka PS3: kondycja konsoli, testy podzespołów i raporty przed i po naprawie." data-en="PS3 diagnostics: console health, hardware tests and before/after repair reports.">Diagnostyka PS3: kondycja konsoli, testy podzespołów i raporty przed i po naprawie.</p>
+              <div class="actions">
+                <a class="button primary" href="https://github.com/modyfikatorcasper/modilab-qa-ps3/releases/download/v1.0.0-beta.1/ModiLab-QA-PS3-1.0.0-beta.1.pkg" data-pl="Pobierz PKG" data-en="Download PKG">Pobierz PKG</a>
+                <a class="button" href="https://github.com/modyfikatorcasper/modilab-qa-ps3/releases/tag/v1.0.0-beta.1" data-pl="Wydanie" data-en="Release">Wydanie</a>
+                <a class="button" href="https://github.com/modyfikatorcasper/modilab-qa-ps3">GitHub</a>
+              </div>
+            </div>
+          </article>
           <article class="card">
             <div class="thumb" aria-hidden="true"><img class="sflash" src="/modi-sflash/assets/cover-nor-bios.jpg" alt="" width="88" height="88" loading="lazy"></div>
             <div class="card-body">
@@ -262,6 +199,7 @@
       </div>
     </section>
   </main>
+  </div>
   <footer class="footer wrap">
     <span>MODI Diagnostic Lab · Kacper Lewandowski / Modyfikator89</span>
     <a href="https://github.com/modyfikatorcasper/modyfikatorcasper.github.io">GitHub · MODI Diagnostic Lab</a>

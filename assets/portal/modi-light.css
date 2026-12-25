@@ -1,0 +1,133 @@
+/* Shared visual language from the ModiLab QA PS3 light UI.
+   Layout and colors only; diagnostic software, downloads and report logic are separate. */
+:root {
+  color-scheme: light;
+  --bg: #f0f4ef;
+  --panel: #fff;
+  --card: #fff;
+  --line: #b6cabb;
+  --green: #307426;
+  --green-strong: #25621e;
+  --accent: #98d96b;
+  --tint: #dcedd8;
+  --text: #142d24;
+  --muted: #415e51;
+  --forest: #112a23;
+  --mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  --shadow: 0 2px 0 rgb(20 45 36 / .10);
+}
+* { box-sizing: border-box }
+body.portal, body.sflash { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif }
+body.portal a, body.sflash a { text-decoration: none }
+body.portal a:focus-visible, body.sflash a:focus-visible, body.portal button:focus-visible, body.sflash button:focus-visible { outline: 3px solid #236f92; outline-offset: 3px }
+.modilab-brand { display: flex; flex: none; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3px; color: var(--text); text-decoration: none; max-width: 100%; }
+.modilab-brand img { display: block; width: clamp(165px, 23vw, 260px); max-width: 100%; height: auto; }
+.modilab-brand small { font: 700 10px/1.3 var(--mono); letter-spacing: .12em; color: var(--muted); padding-left: 0; margin: 0; }
+.portal .wrap { width: min(1512px, calc(100% - 48px)); margin-inline: auto; }
+.portal .site-header { position: sticky; z-index: 4; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.portal .bar { min-height: 83px; display: flex; align-items: center; gap: 20px; justify-content: space-between; padding-block: 12px; }
+.portal .header-meta { margin-left: auto; font: 650 12px/1.5 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .09em; text-align: right; }
+.portal .header-meta strong { display: block; font-size: 15px; color: var(--text); }
+.portal .languages, .sflash .language { display: flex; gap: 5px; }
+.portal .languages button, .sflash .language button { border: 1px solid var(--line); border-radius: 4px; background: #fff; padding: 8px 11px; min-height: 38px; color: var(--muted); font: 750 13px/1.3 var(--mono); cursor: pointer; }
+.portal .languages button[aria-pressed=true], .sflash .language button[aria-pressed=true] { border-color: var(--green); color: var(--text); background: var(--accent); }
+.portal .portal-layout { display: grid; grid-template-columns: minmax(180px, 235px) minmax(0, 1fr); gap: 24px; padding-block: 24px; }
+.portal main { min-width: 0; }
+.portal .sidebar { align-self: start; position: sticky; top: 107px; border-right: 1px solid var(--line); padding-right: 18px; }
+.portal .nav-label, .portal .eyebrow { font: 700 12px/1.4 var(--mono); color: var(--muted); letter-spacing: .11em; text-transform: uppercase; }
+.portal nav { display: grid; gap: 8px; margin-block: 13px 20px; }
+.portal nav a { display: grid; grid-template-columns: 28px minmax(0,1fr) 12px; align-items: center; min-height: 48px; gap: 8px; padding: 8px; color: var(--text); font: 700 14px/1.25 var(--mono); border: 1px solid transparent; border-radius: 5px; }
+.portal nav a::before { content: attr(data-number); color: var(--green); font-size: 12px; }
+.portal nav a::after { content: '›'; color: var(--green); font-size: 19px; }
+.portal nav a:hover, .portal nav a:focus-visible { background: var(--tint); border-color: var(--green); box-shadow: inset 4px 0 var(--green); }
+.portal .sidebar-note { border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font: 650 11px/1.6 var(--mono); }
+.portal .hero { border: 1px solid var(--text); border-radius: 7px; padding: clamp(22px, 4vw, 42px); background: var(--forest); color: #f6f9f5; box-shadow: var(--shadow); }
+.portal .hero .wrap, .portal section .wrap { width: auto; margin: 0; }
+.portal .hero .eyebrow { color: #c1d9c8; margin-bottom: 9px; }
+.portal .hero h1 { margin: 0; font: 780 clamp(30px, 4.4vw, 53px)/1.07 var(--mono); letter-spacing: -.055em; }
+.portal .hero h1 span { color: #b4e88a; }
+.portal .hero p { margin: 15px 0 0; max-width: 68ch; color: #dce8df; font-size: clamp(14px, 1.5vw, 16px); line-height: 1.6; }
+.portal section { padding-block: 24px 12px; scroll-margin-top: 104px; }
+.portal section + section { border-top: 1px solid var(--line); margin-top: 12px; }
+.portal h2 { display: flex; gap: 10px; align-items: center; margin: 0 0 14px; font: 740 clamp(18px, 2.4vw, 24px)/1.3 var(--mono); letter-spacing: -.035em; }
+.portal h2::before { display: block; content: ''; width: 10px; height: 10px; background: var(--green); box-shadow: 0 0 0 3px var(--tint); flex: 0 0 10px; margin-left: 3px; }
+.portal .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.portal .card { display: grid; grid-template-columns: 86px minmax(0,1fr); align-items: start; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); min-width: 0; box-shadow: var(--shadow); }
+.portal .card:hover, .portal .card:focus-within { border-color: var(--green); }
+.portal .card.featured { border-left: 4px solid var(--green); }
+.portal .thumb { width: 100%; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--tint); }
+.portal .thumb img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 7px; }
+.portal .thumb .pcb { padding: 4px; }
+.portal .thumb .sflash { object-fit: cover; object-position: center top; padding: 0; }
+.portal .thumb .qa-icon { padding: 3px; }
+.portal .thumb .mark, .portal .thumb .barcode { padding: 5px 6px; border: 1px solid var(--green); border-radius: 3px; color: var(--green-strong); font: 750 12px/1.2 var(--mono); letter-spacing: .04em; text-align: center; }
+.portal .thumb .screen { width: 48%; aspect-ratio: 1.8; border: 1px solid var(--green); border-radius: 3px; background: white; box-shadow: -5px 0 #83a48d, 5px 0 #a87b64; }
+.portal .thumb .barcode { font-size: 10px; width: 60%; padding: 3px; }
+.portal .barcode::before { display: block; height: 14px; margin-bottom: 2px; background: repeating-linear-gradient(90deg, var(--green) 0 1px, transparent 1px 3px, var(--green) 3px 5px, transparent 5px 8px); content: ''; }
+.portal .card-body { display: flex; flex-direction: column; min-height: 100%; min-width: 0; }
+.portal .card-label { align-self: start; font: 700 11px/1.4 var(--mono); color: var(--green-strong); margin-bottom: 5px; }
+.portal h3 { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 750; color: var(--text); overflow-wrap: anywhere; }
+.portal .card p { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 8px 0 14px; }
+.portal .actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+.portal .button, .sflash .button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--text); font: 700 13px/1.3 var(--mono); text-align: center; }
+.portal .button:hover, .sflash .button:hover { background: var(--tint); border-color: var(--green); }
+.portal .primary, .sflash .primary { background: var(--accent); color: var(--text); border-color: var(--green); }
+.portal .primary:hover, .sflash .primary:hover { background: #b1e48b; border-color: var(--green-strong); }
+.portal .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 20px 0 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.portal .footer a { color: var(--green-strong); font-weight: 700; }
+.portal .footer a:hover { text-decoration: underline; }
+.sflash header { background: var(--bg); border-color: var(--line); }
+.sflash .bar { min-height: 83px; }
+.sflash nav a { color: var(--text); font: 700 13px/1.4 var(--mono); padding: 5px 0; }
+.sflash nav a:hover { color: var(--green); }
+.sflash .cover, .sflash figure img { border-radius: 6px; box-shadow: var(--shadow); }
+.sflash h1, .sflash h2, .sflash h3 { color: var(--text); letter-spacing: -.035em; }
+.sflash h2 { font-family: var(--mono); font-weight: 740; }
+.sflash .eyebrow, .sflash .tag { color: var(--green-strong); }
+.sflash p, .sflash .small, .sflash figcaption { color: var(--muted); }
+.sflash .card, .sflash .steps li, .sflash details, .sflash .note { border-radius: 6px; background: var(--panel); border-color: var(--line); box-shadow: var(--shadow); }
+.sflash .note { border-left: 4px solid var(--green); background: var(--tint); }
+.sflash .steps li::before, .sflash .verified { color: var(--green-strong); }
+.sflash .pending { color: #85520a; }
+.sflash table { background: var(--panel); }
+.sflash th { background: var(--tint); }
+.sflash th, .sflash td { border-color: var(--line); }
+.sflash footer { background: var(--bg); }
+.sflash a:not(.button):not(.modilab-brand):not(nav a) { color: var(--green-strong); }
+.sflash a:not(.button):not(.modilab-brand):not(nav a):hover { text-decoration: underline; }
+@media (max-width: 1120px) {
+  .portal .portal-layout { grid-template-columns: minmax(155px, 190px) minmax(0,1fr); gap: 16px; }
+  .portal .sidebar { padding-right: 12px; }
+  .portal .card { grid-template-columns: 70px minmax(0,1fr); gap: 11px; padding: 13px; }
+}
+@media (max-width: 850px) {
+  .portal .wrap { width: calc(100% - 32px); }
+  .portal .bar { min-height: 72px; }
+  .portal .header-meta { display: none; }
+  .portal .portal-layout { display: block; padding-block: 16px; }
+  .portal .sidebar { position: static; border: 0; border-bottom: 1px solid var(--line); padding: 0; margin-bottom: 16px; }
+  .portal .sidebar-note { display: none; }
+  .portal nav { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 7px 12px; }
+  .portal nav a { display: flex; min-height: 38px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; background: #fff; }
+  .portal nav a::before { display: none; }
+  .portal section { scroll-margin-top: 90px; }
+  .sflash .bar { flex-wrap: wrap; gap: 12px; padding-block: 12px; }
+  .sflash .bar nav { order: 3; width: 100%; gap: 10px 18px; }
+  .sflash .language { margin-left: auto; }
+  html:has(body.sflash) { scroll-padding-top: 145px; }
+}
+@media (max-width: 620px) {
+  .portal .grid { grid-template-columns: 1fr; }
+  .portal .card { grid-template-columns: 72px minmax(0,1fr); }
+  .portal .hero h1 { font-size: clamp(26px, 7vw, 39px); }
+  .portal .hero { padding: 20px; }
+  .portal .bar { gap: 8px; }
+  .portal .languages button, .sflash .language button { padding: 7px 9px; }
+}
+@media (max-width: 360px) {
+  .portal .wrap { width: calc(100% - 20px); }
+  .portal .card { grid-template-columns: 54px minmax(0,1fr); padding: 10px; }
+  .portal .modilab-brand img, .sflash .modilab-brand img { width: 155px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
